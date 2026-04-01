@@ -1,0 +1,13 @@
+{
+  "rule_id": "RULE-001,RULE-002,RULE-003,RULE-004,RULE-005,RULE-006,RULE-007,RULE-008,RULE-009,RULE-010",
+  "scenario": "happy_path",
+  "input": [
+    {"Date": "2024-01-01", "Rainfall(mm)": " 12.5 ", "Region": "North", "Note": "ok"},
+    {"Date": "2024-01-05", "Rainfall(mm)": "20,3", "Region": "north", "Note": "ok"}
+  ],
+  "expected_output": [
+    {"Date": "2024-01-01", "Region": "North", "Rainfall(mm)": 12.5},
+    {"Date": "2024-01-05", "Region": "North", "Rainfall(mm)": 20.3}
+  ],
+  "notebook_source": "pandas_data_cleaning_exercise.ipynb#cell_2-cell_16"
+}

@@ -1,0 +1,13 @@
+{
+  "rule_id": "RULE-005,RULE-006",
+  "scenario": "negative_input",
+  "input": [
+    {"Date": "2024-01-01", "Rainfall(mm)": "20,3", "Region": "North", "Note": "ok"},
+    {"Date": "2024-01-02", "Rainfall(mm)": "junk_value", "Region": "South", "Note": "ok"}
+  ],
+  "expected_output": [
+    {"Date": "2024-01-01", "Region": "North", "Rainfall(mm)": 20.3},
+    {"Date": "2024-01-02", "Region": "South", "Rainfall(mm)": 20.3}
+  ],
+  "notebook_source": "pandas_data_cleaning_exercise.ipynb#cell_12"
+}

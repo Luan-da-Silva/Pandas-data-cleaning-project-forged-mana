@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools==75.8.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data-cleaning-api"
+version = "1.0.0"
+description = "Production-ready FastAPI data cleaning pipeline"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = [
+    "fastapi==0.135.2",
+    "uvicorn==0.34.2",
+    "pydantic==2.11.1",
+    "pydantic-settings==2.9.1",
+    "pandas==2.2.3",
+    "numpy==2.0.2",
+    "structlog==25.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.5",
+    "pytest-cov==6.1.1",
+    "httpx==0.28.1",
+    "mypy==1.15.0",
+    "ruff==0.11.4",
+    "pydocstyle==6.3.0",
+    "radon==6.0.1",
+    "detect-secrets==1.5.0",
+    "pip-audit==2.7.3",
+    "pip-licenses==5.0.0",
+    "pandas-stubs==2.2.3.241126",
+    "types-toml==0.10.8.20240310",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+plugins = ["pydantic.mypy"]
+exclude = ["tests/", "notebooks/"]
+
+[[tool.mypy.overrides]]
+module = [
+    "structlog.*",
+]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+    "data_cleaning.api.middleware",
+]
+disallow_any_explicit = false
+
+[tool.ruff]
+target-version = "py311"
+line-length = 99
+extend-exclude = ["notebooks/"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "SIM"]
+ignore = ["UP007"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/data_cleaning/api/routers/cleaning.py" = ["B008"]
+
+[tool.pydocstyle]
+convention = "google"
+match = "(?!test_).*\\.py"
+match-dir = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

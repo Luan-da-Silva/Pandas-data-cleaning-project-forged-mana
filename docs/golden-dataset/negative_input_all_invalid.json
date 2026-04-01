@@ -1,0 +1,10 @@
+{
+  "rule_id": "RULE-003,RULE-004",
+  "scenario": "negative_input",
+  "input": [
+    {"Date": "junk_row", "Rainfall(mm)": "junk_value", "Region": "??", "Note": "not needed"},
+    {"Date": "", "Rainfall(mm)": "", "Region": "West", "Note": "missing"}
+  ],
+  "expected_output": [],
+  "notebook_source": "pandas_data_cleaning_exercise.ipynb#cell_10"
+}
